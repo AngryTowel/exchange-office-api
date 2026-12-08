@@ -10,6 +10,7 @@ services:
       AUTORUN_ENABLED: "true"
       AUTORUN_LARAVEL_STORAGE_LINK: "false"
       PHP_OPCACHE_ENABLE: "1"
+      PHP_MEMORY_LIMIT: "512M"
       HEALTHCHECK_PATH: /up
     networks:
       - proxy
