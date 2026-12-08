@@ -19,6 +19,7 @@ body {
     hyphens: manual;             /* Enables hyphenation */
     white-space: normal;
 }
+.table-continued tr:first-child td { border-top: none; }
 .inner-cell { border-bottom: none !important;}
 .inner-cell:first-child {border-left: none !important}
 .inner-cell:last-child {border-right: none !important}

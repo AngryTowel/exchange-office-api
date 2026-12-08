@@ -53,7 +53,10 @@
             <td class="text-center">9</td>
             <td class="text-center">10</td>
         </tr>
-        @foreach($forms as $form_data)
+    </table>
+    @foreach($forms->chunk(50) as $chunk)
+        <table class="table layout-fixed table-continued">
+        @foreach($chunk as $form_data)
             <tr>
                 <td class="text-center">{{ $form_data->custom_id }}</td>
                 <td class="text-center">{{ $form_data->document_no }}</td>
@@ -67,6 +70,9 @@
                 <td class="text-center">{{ $form_data->value_output }}</td>
             </tr>
         @endforeach
+        </table>
+    @endforeach
+    <table class="table layout-fixed table-continued">
         <tr>
             <td colspan="10">Име презиме и потпис на овластеното лице: <br></td>
         </tr>
