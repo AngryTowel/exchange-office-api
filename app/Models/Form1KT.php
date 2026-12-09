@@ -31,6 +31,18 @@ class Form1KT extends Model
         'form_mt1_id'
     ];
 
+    // Decimal columns come back from MySQL as strings; keep sending numbers.
+    protected function casts(): array
+    {
+        return [
+            'exchange_amount_input' => 'float',
+            'exchange_amount_output' => 'float',
+            'rate' => 'float',
+            'value_input' => 'float',
+            'value_output' => 'float',
+        ];
+    }
+
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);

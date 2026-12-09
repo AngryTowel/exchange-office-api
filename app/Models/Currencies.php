@@ -23,7 +23,10 @@ class Currencies extends Model
 
     protected $casts = [
         "name" => "array",
-        "country" => "array"
+        "country" => "array",
+        // Decimal columns come back from MySQL as strings; keep sending numbers.
+        "buying_rate" => "float",
+        "selling_rate" => "float",
     ];
 
     public function organization(): BelongsTo
