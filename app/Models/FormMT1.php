@@ -36,6 +36,10 @@ class FormMT1 extends Model
     {
         return [
             'exchange_id' => 'encrypted',
+            // Decimal columns come back from MySQL as strings; keep sending numbers.
+            'exchange_amount' => 'float',
+            'rate' => 'float',
+            'value' => 'float',
         ];
     }
     public function organization(): BelongsTo

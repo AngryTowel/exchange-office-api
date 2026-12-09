@@ -35,15 +35,23 @@ class CurrencyService implements CurrencyServiceInterface
     {
         $currency = $this->currencies_repository->findByType($form1KT->currency_type, $form1KT->organization_id);
         $main_currency = $this->currencies_repository->getMainCurrency($form1KT->organization_id);
-        // Get history of the currency based on the date from the 1KT form and the main currency.
-        $history = $this->currency_value_history_repository->getHistoryByCurrency($currency->id, $form1KT->date_time);
-        $main_history = $this->currency_value_history_repository->getHistoryByCurrency($main_currency->id, $form1KT->date_time);
-        // Calculate the updated values of the currencies.
         // If reversing is needed in the events of updated values in some of the 1kt forms send negative values to perform the logic
-        $history = $this->currency_value_history_repository
-            ->updateHistoryCalculation($history, $reverse ? -($form1KT->exchange_amount_input) : $form1KT->exchange_amount_input, $reverse ? -($form1KT->exchange_amount_output) : $form1KT->exchange_amount_output);
+        $sign = $reverse ? -1 : 1;
+
+        // The denar amounts always move the main currency's history for the date of the 1KT form.
+        $main_history = $this->currency_value_history_repository->getHistoryByCurrency($main_currency->id, $form1KT->date_time);
         $main_history = $this->currency_value_history_repository
-            ->updateHistoryCalculation($main_history, $reverse ? -($form1KT->value_input) : $form1KT->value_input, $reverse ? -($form1KT->value_output) : $form1KT->value_output);
+            ->updateHistoryCalculation($main_history, $sign * $form1KT->value_input, $sign * $form1KT->value_output);
+
+        // A 1KT in the main currency (MKD) moves only that one history. Loading it a second time for the
+        // foreign-cash amounts would save over the update above, so those amounts do not apply here.
+        if ($currency->is($main_currency)) {
+            return [$main_history, $main_history];
+        }
+
+        $history = $this->currency_value_history_repository->getHistoryByCurrency($currency->id, $form1KT->date_time);
+        $history = $this->currency_value_history_repository
+            ->updateHistoryCalculation($history, $sign * $form1KT->exchange_amount_input, $sign * $form1KT->exchange_amount_output);
 
         return [$history, $main_history];
     }

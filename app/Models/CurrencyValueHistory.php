@@ -21,6 +21,17 @@ class CurrencyValueHistory extends Model
         'updated_at'
     ];
 
+    // Decimal columns come back from MySQL as strings; keep sending numbers.
+    protected function casts(): array
+    {
+        return [
+            'initial_value' => 'float',
+            'input' => 'float',
+            'output' => 'float',
+            'value' => 'float',
+        ];
+    }
+
     public function currency(): BelongsTo
     {
         return $this->belongsTo(Currencies::class);

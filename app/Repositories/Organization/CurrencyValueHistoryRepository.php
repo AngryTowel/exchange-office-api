@@ -54,7 +54,8 @@ class CurrencyValueHistoryRepository extends BaseRepository
 
         return $history->load('currency');
     }
-    public function updateHistoryCalculation(CurrencyValueHistory $history, int $input, int $output): CurrencyValueHistory
+    // Amounts are float: denar amounts carry cents, and an int parameter silently dropped them.
+    public function updateHistoryCalculation(CurrencyValueHistory $history, float $input, float $output): CurrencyValueHistory
     {
         $history->input += $input;
         $history->output += $output;
